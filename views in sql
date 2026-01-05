@@ -1,0 +1,26 @@
+1. Difference between Views and Tables?
+Tables:
+ ==>A table is a database object that stores data physically in rows and columns.
+ ==>A table is a database object that stores data physically in rows and columns.
+ ==>Requires storage space.
+ ==>Data can be inserted, updated, and deleted directly.
+Views:
+  ==>A view is a virtual table created from a SELECT query on one or more tables.
+  ==>Does not store data (except indexed/materialized views). It stores only the query.
+  ==>Requires very little space (only query definition).
+  ==>Mostly used for reading data. Updates are limited and sometimes not allowed.
+
+2. Create a view for student details table.
+show databases;
+create database stud;
+use stud;
+create table studdetails1(Roll_No int primary key,Name Varchar(20),Tamil_Mark1 int,Englisg_Mark2 int,Maths_Mark3 int, Department varchar(20));
+insert into studdetails1 values (101,"Gayathri",85,98,78,"CSE"),
+                               (102,"Muthuselvi",86,99,88,"CSE"),
+                               (103,"suba",75,95,98,"Physics"),
+                               (104,"Lakshmi",85,98,78,"CSE");
+select * from studdetails1;
+select * from studdetails1 where Tamil_Mark1>50 AND Department="CSE";
+create view student as
+select * from studdetails where Department="CSE";
+select * from student;
